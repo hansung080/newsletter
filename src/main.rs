@@ -3,7 +3,7 @@ use actix_web::{web, App, HttpRequest, HttpServer, Responder};
 
 async fn greet(req: HttpRequest) -> impl Responder {
     let name = req.match_info().get("name").unwrap_or("world");
-    format!("Hello, {}!", &name)
+    format!("Hello, {name}!")
 }
 
 // The reason for using `#[tokio::main]` instead of `#[actix_web::main]` is to take advantage of

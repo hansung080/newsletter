@@ -1,0 +1,39 @@
+# On macOS: NOTE: zld is now archived, consider using lld instead. For more information, see https://eisel.me/lld
+# ```
+# xcode-select --install
+# sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+# sudo xcodebuild -license accept
+# brew install michaeleisel/zld/zld
+# ```
+# [target.x86_64-apple-darwin]
+# rustflags = ["-C", "link-arg=-fuse-ld=/usr/local/bin/zld"]
+#
+# [target.aarch64-apple-darwin]
+# rustflags = ["-C", "link-arg=-fuse-ld=/usr/local/bin/zld"]
+
+# On macOS:
+# ```
+# brew install llvm
+# ```
+[target.x86_64-apple-darwin]
+rustflags = ["-C", "link-arg=-fuse-ld=lld"]
+
+[target.aarch64-apple-darwin]
+rustflags = ["-C", "link-arg=-fuse-ld=/opt/homebrew/opt/llvm/bin/ld64.lld"]
+
+# On Linux:
+# - Ubuntu: `sudo apt-get install lld clang`
+# - Arch: `sudo pacman -S lld clang`
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "linker=clang", "-C", "link-arg=-fuse-ld=lld"]
+
+# On Windows:
+# ```
+# cargo install -f cargo-binutils
+# rustup component add llvm-tools-preview
+# ```
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "link-arg=-fuse-ld=lld"]
+
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-C", "link-arg=-fuse-ld=lld"]
